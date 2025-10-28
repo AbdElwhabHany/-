@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>جدول مواقيت الصلاة - الطالب عبد الوهاب هاني الأزهري</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #004d40;
+      --secondary-color: #00796b;
+      --accent-color: #c5e1a5;
+      --background-color: #e8f5e9;
+      --table-bg: #ffffff;
+      --text-color: #263238;
+      --font-family: "Cairo", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--background-color);
+      color: var(--text-color);
+      text-align: center;
+      margin: 0;
+      padding: 40px 20px 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-weight: 600;
+      margin-bottom: 28px;
+      font-size: 1.4rem;
+      color: var(--secondary-color);
+    }
+
+    h3 {
+      margin: 40px 0 20px;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: 1.3rem;
+      background: var(--table-bg);
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 12px rgba(76,175,80,0.3);
+    }
+
+    h4 {
+      margin: 40px 0 20px;
+      font-weight: 600;
+      color: var(--primary-color);
+      font-size: 1.3rem;
+      background: var(--accent-color);
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 12px rgba(76,175,80,0.3);
+    }
+
+    #dateRange {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--secondary-color);
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 750px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+      background-color: var(--table-bg);
+      font-size: 1.15rem;
+    }
+
+    thead th {
+      background: var(--primary-color);
+      color: #fff;
+      font-weight: 700;
+      padding: 18px 12px;
+    }
+
+    tbody td {
+      padding: 16px 12px;
+      border-bottom: 1px solid #e0e0e0;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: #f5f9f6;
+    }
+
+    /* الحالة في سطر لوحده باللون الأحمر */
+    .status {
+      display: block;
+      color: #d32f2f;
+      font-weight: 700;
+      margin-top: 6px;
+      font-size: 1.1rem;
+    }
+
+    .summary {
+      max-width: 720px;
+      background-color: var(--accent-color);
+      color: var(--primary-color);
+      margin: 40px auto 20px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 18px 25px;
+      border-radius: 24px;
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+    }
+
+    .greeting {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      font-size: 1.15rem;
+      color: var(--secondary-color);
+      font-weight: 600;
+    }
+
+    footer {
+      width: 100%;
+      background: linear-gradient(90deg, #004d40, #00695c);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: auto;
+      box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.2);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    footer .footer-content {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      letter-spacing: 0.5px;
+    }
+
+    footer p {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>🕌 جدول مواقيت الصلاة - جدة</h1>
+  <h2>اسم الطالب: <strong>عبد الوهاب هاني الأزهري</strong></h2>
+  <p id="dateRange"></p>
+  <h3>{إن الصلاة كانت على المؤمنين كتابا موقوتا}</h3>
+  <h4>الصلوات التي لُحِقَت فيها تحية الإحرام</h4>
+
+  <table id="prayerTable">
+    <thead>
+      <tr>
+        <th>اليوم</th>
+        <th>الفجر</th>
+        <th>الظهر / الجمعة</th>
+        <th>العصر</th>
+        <th>المغرب</th>
+        <th>العشاء</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="summary" id="totalPrayers"></div>
+  <div class="greeting">تحيتي لشيخنا الكريم الشيخ أيمن عودة وجميع مشايخنا الكرام</div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 عبد الوهاب هاني الأزهري - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script>
+    function formatTime(timeStr) {
+      let [hour, minute] = timeStr.split(":").map(Number);
+      let period = hour >= 12 ? "مساءً" : "صباحًا";
+      if (hour === 0) hour = 12;
+      if (hour > 12) hour -= 12;
+      return `${hour}:${minute.toString().padStart(2, '0')} ${period}`;
+    }
+
+    const prayerTimes = [
+      { date: "2025-10-23", fajr: "05:07", dhuhr: "12:06", asr: "15:23", maghrib: "17:48", isha: "19:18" },
+      { date: "2025-10-24", fajr: "05:08", dhuhr: "12:07", asr: "15:22", maghrib: "17:47", isha: "19:17" },
+      { date: "2025-10-25", fajr: "05:09", dhuhr: "12:07", asr: "15:22", maghrib: "17:46", isha: "19:16" },
+      { date: "2025-10-26", fajr: "05:10", dhuhr: "12:07", asr: "15:21", maghrib: "17:46", isha: "19:16" },
+      { date: "2025-10-27", fajr: "05:11", dhuhr: "12:07", asr: "15:21", maghrib: "17:45", isha: "19:15" },
+      { date: "2025-10-28", fajr: "05:11", dhuhr: "12:07", asr: "15:20", maghrib: "17:44", isha: "19:14" },
+    ];
+
+    const dayNames = ['الخميس', 'الجمعة', 'السبت', 'الأحد', 'الإثنين', 'الثلاثاء'];
+    const tbody = document.querySelector("#prayerTable tbody");
+    let total = 0;
+
+    prayerTimes.forEach((day, i) => {
+      const weekday = dayNames[i];
+      const row = tbody.insertRow();
+      let dailyCount = 5;
+
+      let fajrStatus = 'تمت ✅';
+      let dhuhrStatus = 'تمت ✅';
+      let asrStatus = 'تمت ✅';
+      let maghribStatus = 'تمت ✅';
+      let ishaStatus = 'تمت ✅';
+
+      // الخميس
+      if (weekday === 'الخميس') {
+        fajrStatus = '-';
+        dhuhrStatus = '-';
+        asrStatus = '-';
+        maghribStatus = '❌ لم تتم';
+        ishaStatus = '✅ تمت';
+        dailyCount = 1;
+      }
+
+      // الإثنين
+      if (weekday === 'الإثنين') {
+        dhuhrStatus = '❌ لم تتم';
+        dailyCount = 4;
+      }
+
+      // الثلاثاء
+      if (weekday === 'الثلاثاء') {
+        asrStatus = '-';
+        maghribStatus = '-';
+        ishaStatus = '-';
+        dailyCount = 2;
+      }
+
+      total += dailyCount;
+
+      row.innerHTML = `
+        <td>${weekday}</td>
+        <td>${formatTime(day.fajr)} <span class="status">${fajrStatus}</span></td>
+        <td>${formatTime(day.dhuhr)} <span class="status">${dhuhrStatus}</span></td>
+        <td>${formatTime(day.asr)} <span class="status">${asrStatus}</span></td>
+        <td>${formatTime(day.maghrib)} <span class="status">${maghribStatus}</span></td>
+        <td>${formatTime(day.isha)} <span class="status">${ishaStatus}</span></td>
+      `;
+    });
+
+    const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+    const hijriStart = hijriFormatter.format(new Date(prayerTimes[0].date));
+    const hijriEnd = hijriFormatter.format(new Date(prayerTimes[prayerTimes.length - 1].date));
+    document.getElementById("dateRange").textContent =
+      `من يوم الخميس ${hijriStart} إلى يوم الثلاثاء ${hijriEnd}`;
+    document.getElementById("totalPrayers").textContent =
+      `مجموع الصلوات التي لُحِقَت فيها تحية الإحرام = ${total} صلاة`;
+  </script>
+</body>
+</html>
